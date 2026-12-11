@@ -1,0 +1,182 @@
+{
+  "workload": "qaoa",
+  "paper": "2509.14470",
+  "machine": {
+    "hostname": "3839c708-05d9-4c1a-9db9-8526df72ca62-nfclz",
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+    "python": "3.13.11",
+    "cpus": 20,
+    "versions": {
+      "numpy": "2.4.6",
+      "scipy": "1.18.1",
+      "qiskit": "2.1.2",
+      "qiskit_aer": "0.17.2"
+    }
+  },
+  "protocol": {
+    "shots": 1024,
+    "repeats": 3,
+    "warmups": 1,
+    "size_time_limit_s": 240.0,
+    "seed": 20250917
+  },
+  "notes": [
+    "Claim: QAOA solution fidelity stays above 95% for every tested QUBO size.",
+    "Scoring: relative cost attainment found_cost / exact_optimum_cost on a random dense QUBO, one COBYLA run per size.",
+    "Substitution: exact brute-force optimum replaces the paper's D-Wave hybrid-annealer reference."
+  ],
+  "elapsed_seconds": 4.537679195404053,
+  "records": [
+    {
+      "workload": "qaoa",
+      "backend": "aer_statevector",
+      "size": 4,
+      "variant": "qaoa",
+      "seconds": [
+        0.10647631599977103
+      ],
+      "mean_seconds": 0.10647631599977103,
+      "std_seconds": 0.0,
+      "extra": {
+        "optimum_cost": -1.1003418829271912,
+        "found_cost": -1.1003418829271912,
+        "mean_cost": -0.1468891443149176,
+        "fidelity": 1.0,
+        "optimal_bitstring_found": true,
+        "evaluations": 38,
+        "parameters": [
+          0.5504576475789904,
+          0.24690458604391563,
+          0.5086302904146742,
+          0.8007330431671935
+        ]
+      }
+    },
+    {
+      "workload": "qaoa",
+      "backend": "aer_statevector",
+      "size": 8,
+      "variant": "qaoa",
+      "seconds": [
+        0.21271854300039195
+      ],
+      "mean_seconds": 0.21271854300039195,
+      "std_seconds": 0.0,
+      "extra": {
+        "optimum_cost": -9.236715367291016,
+        "found_cost": -9.236715367291016,
+        "mean_cost": -3.1838930864774486,
+        "fidelity": 1.0,
+        "optimal_bitstring_found": true,
+        "evaluations": 36,
+        "parameters": [
+          0.5216488345763323,
+          0.03919175112174093,
+          0.6777029222895881,
+          0.4471214782204887
+        ]
+      }
+    },
+    {
+      "workload": "qaoa",
+      "backend": "aer_statevector",
+      "size": 10,
+      "variant": "qaoa",
+      "seconds": [
+        0.29620187599994097
+      ],
+      "mean_seconds": 0.29620187599994097,
+      "std_seconds": 0.0,
+      "extra": {
+        "optimum_cost": -11.652097533876745,
+        "found_cost": -11.652097533876745,
+        "mean_cost": -5.013815950587686,
+        "fidelity": 1.0,
+        "optimal_bitstring_found": true,
+        "evaluations": 40,
+        "parameters": [
+          0.7256623391894262,
+          1.0222446807346035,
+          1.3409582784285692,
+          1.5918302642904703
+        ]
+      }
+    },
+    {
+      "workload": "qaoa",
+      "backend": "aer_statevector",
+      "size": 12,
+      "variant": "qaoa",
+      "seconds": [
+        0.46220161700011886
+      ],
+      "mean_seconds": 0.46220161700011886,
+      "std_seconds": 0.0,
+      "extra": {
+        "optimum_cost": -12.237961337456905,
+        "found_cost": -12.237961337456905,
+        "mean_cost": -4.077929071618061,
+        "fidelity": 1.0,
+        "optimal_bitstring_found": true,
+        "evaluations": 42,
+        "parameters": [
+          0.4587748675428031,
+          0.9515481968471133,
+          0.7500608009934485,
+          1.7303550481595111
+        ]
+      }
+    },
+    {
+      "workload": "qaoa",
+      "backend": "aer_statevector",
+      "size": 16,
+      "variant": "qaoa",
+      "seconds": [
+        0.6762934869998389
+      ],
+      "mean_seconds": 0.6762934869998389,
+      "std_seconds": 0.0,
+      "extra": {
+        "optimum_cost": -21.25261825856403,
+        "found_cost": -18.72821417191895,
+        "mean_cost": -3.873520956338515,
+        "fidelity": 0.8812191488158012,
+        "optimal_bitstring_found": false,
+        "evaluations": 37,
+        "parameters": [
+          0.7168792681050198,
+          -0.0701371668977915,
+          1.391635417442869,
+          0.8205390422881834
+        ]
+      }
+    },
+    {
+      "workload": "qaoa",
+      "backend": "aer_statevector",
+      "size": 20,
+      "variant": "qaoa",
+      "seconds": [
+        1.5918503379998583
+      ],
+      "mean_seconds": 1.5918503379998583,
+      "std_seconds": 0.0,
+      "extra": {
+        "optimum_cost": -29.280418598926772,
+        "found_cost": -27.43577101877902,
+        "mean_cost": -6.977827771333252,
+        "fidelity": 0.9370006417799175,
+        "optimal_bitstring_found": false,
+        "evaluations": 31,
+        "parameters": [
+          0.9513891527344547,
+          -0.06379021448637345,
+          0.4632647319702039,
+          0.3557547371837713
+        ]
+      }
+    }
+  ],
+  "skipped": []
+}

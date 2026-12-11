@@ -38,6 +38,12 @@ def series(payload: dict[str, Any], backend: str, variant: str = "scaling") -> t
     )
 
 
+def _save(figure: plt.Figure, target: Path) -> None:
+    figure.savefig(target, format="svg")
+    figure.savefig(target.with_suffix(".png"), format="png", dpi=150)
+    plt.close(figure)
+
+
 def runtime_panels(results: dict[str, dict[str, Any]], target: Path) -> None:
     available = [name for name in WORKLOADS if name in results]
     if not available:
@@ -69,8 +75,7 @@ def runtime_panels(results: dict[str, dict[str, Any]], target: Path) -> None:
         axis.axis("off")
     flat[0].legend(frameon=False, fontsize=8)
     figure.tight_layout()
-    figure.savefig(target, format="svg")
-    plt.close(figure)
+    _save(figure, target)
 
 
 def ratio_chart(results: dict[str, dict[str, Any]], target: Path) -> None:
@@ -96,8 +101,7 @@ def ratio_chart(results: dict[str, dict[str, Any]], target: Path) -> None:
     axis.grid(True, which="both", alpha=0.25)
     axis.legend(frameon=False, fontsize=8)
     figure.tight_layout()
-    figure.savefig(target, format="svg")
-    plt.close(figure)
+    _save(figure, target)
 
 
 def qaoa_chart(results: dict[str, dict[str, Any]], target: Path) -> None:
@@ -116,8 +120,7 @@ def qaoa_chart(results: dict[str, dict[str, Any]], target: Path) -> None:
     axis.grid(True, alpha=0.25)
     axis.legend(frameon=False, fontsize=8)
     figure.tight_layout()
-    figure.savefig(target, format="svg")
-    plt.close(figure)
+    _save(figure, target)
 
 
 def dqaoa_chart(results: dict[str, dict[str, Any]], target: Path) -> None:
@@ -163,8 +166,7 @@ def dqaoa_chart(results: dict[str, dict[str, Any]], target: Path) -> None:
     axis.set_title("DQAOA dispatch mode")
     axis.legend(frameon=False, fontsize=8)
     figure.tight_layout()
-    figure.savefig(target, format="svg")
-    plt.close(figure)
+    _save(figure, target)
 
 
 def strong_scaling_chart(results: dict[str, dict[str, Any]], target: Path) -> None:
@@ -199,8 +201,7 @@ def strong_scaling_chart(results: dict[str, dict[str, Any]], target: Path) -> No
     axis.grid(True, which="both", alpha=0.25)
     axis.legend(frameon=False, fontsize=8)
     figure.tight_layout()
-    figure.savefig(target, format="svg")
-    plt.close(figure)
+    _save(figure, target)
 
 
 def build_all() -> list[Path]:

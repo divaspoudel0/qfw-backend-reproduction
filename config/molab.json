@@ -1,6 +1,6 @@
 {
-  "url": "https://sb-5675cd63b541bcd5.sb.molab.run/",
-  "notebook": "nb-a2a444mr2jx47r5s",
+  "url": "https://<your-sandbox>.sb.molab.run/",
+  "notebook": "<notebook-id>",
   "remote_root": "/tmp/repro",
   "python": "3.13",
   "packages": [

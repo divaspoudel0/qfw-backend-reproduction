@@ -1,0 +1,232 @@
+{
+  "workload": "tfim_threads",
+  "paper": "2509.14470",
+  "machine": {
+    "hostname": "3839c708-05d9-4c1a-9db9-8526df72ca62-nfclz",
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+    "python": "3.13.11",
+    "cpus": 20,
+    "versions": {
+      "numpy": "2.4.6",
+      "scipy": "1.18.1",
+      "qiskit": "2.1.2",
+      "qiskit_aer": "0.17.2"
+    }
+  },
+  "protocol": {
+    "shots": 1024,
+    "repeats": 3,
+    "warmups": 1,
+    "size_time_limit_s": 240.0,
+    "seed": 20250917
+  },
+  "notes": [
+    "Claim: state-vector engines gain from extra parallel resources while tensor-network engines do not.",
+    "Protocol: one TFIM circuit held fixed at 26 qubits, simulator thread count varied from 1 to 16.",
+    "Substitution: intra-node threads replace the paper's multi-node MPI ranks."
+  ],
+  "elapsed_seconds": 80.96382355690002,
+  "records": [
+    {
+      "workload": "tfim_threads",
+      "backend": "aer_statevector",
+      "size": 1,
+      "variant": "threads",
+      "seconds": [
+        9.768663625000045,
+        9.761569207999855,
+        9.851765455000077
+      ],
+      "mean_seconds": 9.793999429333326,
+      "std_seconds": 0.04094930181856567,
+      "extra": {
+        "qubits": 24,
+        "threads": 1,
+        "depth": 40,
+        "gates": 307,
+        "label": "Qiskit Aer statevector"
+      }
+    },
+    {
+      "workload": "tfim_threads",
+      "backend": "aer_mps",
+      "size": 1,
+      "variant": "threads",
+      "seconds": [
+        0.05397629199978837,
+        0.05416716699983226,
+        0.053996066999843606
+      ],
+      "mean_seconds": 0.05404650866648808,
+      "std_seconds": 8.569942711143717e-05,
+      "extra": {
+        "qubits": 24,
+        "threads": 1,
+        "depth": 40,
+        "gates": 307,
+        "label": "Qiskit Aer matrix_product_state"
+      }
+    },
+    {
+      "workload": "tfim_threads",
+      "backend": "aer_statevector",
+      "size": 2,
+      "variant": "threads",
+      "seconds": [
+        4.920455782000317,
+        4.9229864330000055,
+        4.919357864999711
+      ],
+      "mean_seconds": 4.920933360000011,
+      "std_seconds": 0.0015193610482775164,
+      "extra": {
+        "qubits": 24,
+        "threads": 2,
+        "depth": 40,
+        "gates": 307,
+        "label": "Qiskit Aer statevector"
+      }
+    },
+    {
+      "workload": "tfim_threads",
+      "backend": "aer_mps",
+      "size": 2,
+      "variant": "threads",
+      "seconds": [
+        0.03932572399980927,
+        0.04071511800020744,
+        0.040554590999818174
+      ],
+      "mean_seconds": 0.04019847766661163,
+      "std_seconds": 0.000620599952546574,
+      "extra": {
+        "qubits": 24,
+        "threads": 2,
+        "depth": 40,
+        "gates": 307,
+        "label": "Qiskit Aer matrix_product_state"
+      }
+    },
+    {
+      "workload": "tfim_threads",
+      "backend": "aer_statevector",
+      "size": 4,
+      "variant": "threads",
+      "seconds": [
+        2.561357799000234,
+        2.51738323499967,
+        2.519901677999769
+      ],
+      "mean_seconds": 2.532880903999891,
+      "std_seconds": 0.020162437029149126,
+      "extra": {
+        "qubits": 24,
+        "threads": 4,
+        "depth": 40,
+        "gates": 307,
+        "label": "Qiskit Aer statevector"
+      }
+    },
+    {
+      "workload": "tfim_threads",
+      "backend": "aer_mps",
+      "size": 4,
+      "variant": "threads",
+      "seconds": [
+        0.05437746400002652,
+        0.053967443000146886,
+        0.05496739399995931
+      ],
+      "mean_seconds": 0.05443743366671091,
+      "std_seconds": 0.00041042479717007447,
+      "extra": {
+        "qubits": 24,
+        "threads": 4,
+        "depth": 40,
+        "gates": 307,
+        "label": "Qiskit Aer matrix_product_state"
+      }
+    },
+    {
+      "workload": "tfim_threads",
+      "backend": "aer_statevector",
+      "size": 8,
+      "variant": "threads",
+      "seconds": [
+        1.6267009829998642,
+        1.7030988020001132,
+        1.7486804070003927
+      ],
+      "mean_seconds": 1.6928267306667901,
+      "std_seconds": 0.050324821953537255,
+      "extra": {
+        "qubits": 24,
+        "threads": 8,
+        "depth": 40,
+        "gates": 307,
+        "label": "Qiskit Aer statevector"
+      }
+    },
+    {
+      "workload": "tfim_threads",
+      "backend": "aer_mps",
+      "size": 8,
+      "variant": "threads",
+      "seconds": [
+        0.05864622899980532,
+        0.0578266210000038,
+        0.05832155799998873
+      ],
+      "mean_seconds": 0.05826480266659928,
+      "std_seconds": 0.0003370016757977842,
+      "extra": {
+        "qubits": 24,
+        "threads": 8,
+        "depth": 40,
+        "gates": 307,
+        "label": "Qiskit Aer matrix_product_state"
+      }
+    },
+    {
+      "workload": "tfim_threads",
+      "backend": "aer_statevector",
+      "size": 16,
+      "variant": "threads",
+      "seconds": [
+        0.8593791240000428,
+        0.8417797320003046,
+        0.9067004990001806
+      ],
+      "mean_seconds": 0.8692864516668427,
+      "std_seconds": 0.027414021389136477,
+      "extra": {
+        "qubits": 24,
+        "threads": 16,
+        "depth": 40,
+        "gates": 307,
+        "label": "Qiskit Aer statevector"
+      }
+    },
+    {
+      "workload": "tfim_threads",
+      "backend": "aer_mps",
+      "size": 16,
+      "variant": "threads",
+      "seconds": [
+        0.07569117399998504,
+        0.07860611299975062,
+        0.08143606800013004
+      ],
+      "mean_seconds": 0.07857778499995523,
+      "std_seconds": 0.0023454286921448988,
+      "extra": {
+        "qubits": 24,
+        "threads": 16,
+        "depth": 40,
+        "gates": 307,
+        "label": "Qiskit Aer matrix_product_state"
+      }
+    }
+  ],
+  "skipped": []
+}

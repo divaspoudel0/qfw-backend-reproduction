@@ -1,0 +1,283 @@
+{
+  "workload": "hhl",
+  "paper": "2509.14470",
+  "machine": {
+    "hostname": "3839c708-05d9-4c1a-9db9-8526df72ca62-nfclz",
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+    "python": "3.13.11",
+    "cpus": 20,
+    "versions": {
+      "numpy": "2.4.6",
+      "scipy": "1.18.1",
+      "qiskit": "2.1.2",
+      "qiskit_aer": "0.17.2"
+    }
+  },
+  "protocol": {
+    "shots": 1024,
+    "repeats": 3,
+    "warmups": 1,
+    "size_time_limit_s": 240.0,
+    "seed": 20250917
+  },
+  "notes": [
+    "Claim: growing circuit depth from the HHL phase-estimation register erodes scalability for every engine.",
+    "Simplification: controlled rotations cover only the two populated eigenvalues, bounding depth at O(n^2) instead of O(2^n)."
+  ],
+  "elapsed_seconds": 2.4527981281280518,
+  "records": [
+    {
+      "workload": "hhl",
+      "backend": "aer_statevector",
+      "size": 5,
+      "variant": "scaling",
+      "seconds": [
+        0.0024990369997794915,
+        0.0023574599999847123,
+        0.0022845260000394774
+      ],
+      "mean_seconds": 0.0023803409999345604,
+      "std_seconds": 8.905577791995977e-05,
+      "extra": {
+        "depth": 56,
+        "gates": 84,
+        "label": "Qiskit Aer statevector"
+      }
+    },
+    {
+      "workload": "hhl",
+      "backend": "aer_mps",
+      "size": 5,
+      "variant": "scaling",
+      "seconds": [
+        0.02773760600030073,
+        0.013291856999785523,
+        0.012738568000258965
+      ],
+      "mean_seconds": 0.017922677000115073,
+      "std_seconds": 0.006943877669730045,
+      "extra": {
+        "depth": 85,
+        "gates": 126,
+        "label": "Qiskit Aer matrix_product_state"
+      }
+    },
+    {
+      "workload": "hhl",
+      "backend": "aer_statevector",
+      "size": 7,
+      "variant": "scaling",
+      "seconds": [
+        0.008390322999730415,
+        0.008219375999942713,
+        0.006006098999932874
+      ],
+      "mean_seconds": 0.007538599333202001,
+      "std_seconds": 0.0010858863270117466,
+      "extra": {
+        "depth": 167,
+        "gates": 274,
+        "label": "Qiskit Aer statevector"
+      }
+    },
+    {
+      "workload": "hhl",
+      "backend": "aer_mps",
+      "size": 7,
+      "variant": "scaling",
+      "seconds": [
+        0.02268555299997388,
+        0.005752367999775743,
+        0.005726505999973597
+      ],
+      "mean_seconds": 0.011388142333241072,
+      "std_seconds": 0.007988482669458768,
+      "extra": {
+        "depth": 167,
+        "gates": 274,
+        "label": "Qiskit Aer matrix_product_state"
+      }
+    },
+    {
+      "workload": "hhl",
+      "backend": "aer_statevector",
+      "size": 9,
+      "variant": "scaling",
+      "seconds": [
+        0.008940072000314103,
+        0.008828147999793146,
+        0.00882086999990861
+      ],
+      "mean_seconds": 0.008863030000005287,
+      "std_seconds": 5.455788778455209e-05,
+      "extra": {
+        "depth": 375,
+        "gates": 506,
+        "label": "Qiskit Aer statevector"
+      }
+    },
+    {
+      "workload": "hhl",
+      "backend": "aer_mps",
+      "size": 9,
+      "variant": "scaling",
+      "seconds": [
+        0.01794125400010671,
+        0.009872337000160769,
+        0.009544740000364982
+      ],
+      "mean_seconds": 0.012452777000210821,
+      "std_seconds": 0.0038832430417850864,
+      "extra": {
+        "depth": 375,
+        "gates": 506,
+        "label": "Qiskit Aer matrix_product_state"
+      }
+    },
+    {
+      "workload": "hhl",
+      "backend": "aer_statevector",
+      "size": 11,
+      "variant": "scaling",
+      "seconds": [
+        0.015332935000060388,
+        0.014972586000112642,
+        0.015136028000142687
+      ],
+      "mean_seconds": 0.015147183000105239,
+      "std_seconds": 0.0001473231730108077,
+      "extra": {
+        "depth": 511,
+        "gates": 750,
+        "label": "Qiskit Aer statevector"
+      }
+    },
+    {
+      "workload": "hhl",
+      "backend": "aer_mps",
+      "size": 11,
+      "variant": "scaling",
+      "seconds": [
+        0.014079275999847596,
+        0.013927917999808415,
+        0.013796263999665825
+      ],
+      "mean_seconds": 0.013934485999773946,
+      "std_seconds": 0.00011563246957316102,
+      "extra": {
+        "depth": 511,
+        "gates": 750,
+        "label": "Qiskit Aer matrix_product_state"
+      }
+    },
+    {
+      "workload": "hhl",
+      "backend": "aer_statevector",
+      "size": 13,
+      "variant": "scaling",
+      "seconds": [
+        0.03186526900026365,
+        0.03205761400022311,
+        0.03195463599968207
+      ],
+      "mean_seconds": 0.031959173000056275,
+      "std_seconds": 7.85900249465448e-05,
+      "extra": {
+        "depth": 661,
+        "gates": 954,
+        "label": "Qiskit Aer statevector"
+      }
+    },
+    {
+      "workload": "hhl",
+      "backend": "aer_mps",
+      "size": 13,
+      "variant": "scaling",
+      "seconds": [
+        0.018564226000307826,
+        0.01833438899984685,
+        0.01834063900014371
+      ],
+      "mean_seconds": 0.018413084666766128,
+      "std_seconds": 0.00010690351617073398,
+      "extra": {
+        "depth": 661,
+        "gates": 954,
+        "label": "Qiskit Aer matrix_product_state"
+      }
+    },
+    {
+      "workload": "hhl",
+      "backend": "aer_statevector",
+      "size": 15,
+      "variant": "scaling",
+      "seconds": [
+        0.041782868999689526,
+        0.04084244099976786,
+        0.045075041000018246
+      ],
+      "mean_seconds": 0.04256678366649188,
+      "std_seconds": 0.0018146840577449972,
+      "extra": {
+        "depth": 811,
+        "gates": 1166,
+        "label": "Qiskit Aer statevector"
+      }
+    },
+    {
+      "workload": "hhl",
+      "backend": "aer_mps",
+      "size": 15,
+      "variant": "scaling",
+      "seconds": [
+        0.023730084999897372,
+        0.02295238899978358,
+        0.02353474700021252
+      ],
+      "mean_seconds": 0.023405740333297825,
+      "std_seconds": 0.00033033801600741957,
+      "extra": {
+        "depth": 811,
+        "gates": 1166,
+        "label": "Qiskit Aer matrix_product_state"
+      }
+    },
+    {
+      "workload": "hhl",
+      "backend": "aer_statevector",
+      "size": 17,
+      "variant": "scaling",
+      "seconds": [
+        0.07416254000008848,
+        0.07552273599958426,
+        0.07133507700018527
+      ],
+      "mean_seconds": 0.07367345099995266,
+      "std_seconds": 0.0017442339314347006,
+      "extra": {
+        "depth": 961,
+        "gates": 1386,
+        "label": "Qiskit Aer statevector"
+      }
+    },
+    {
+      "workload": "hhl",
+      "backend": "aer_mps",
+      "size": 17,
+      "variant": "scaling",
+      "seconds": [
+        0.02857391700035805,
+        0.02821736800024155,
+        0.028274558000248362
+      ],
+      "mean_seconds": 0.028355281000282655,
+      "std_seconds": 0.00015635205876892385,
+      "extra": {
+        "depth": 961,
+        "gates": 1386,
+        "label": "Qiskit Aer matrix_product_state"
+      }
+    }
+  ],
+  "skipped": []
+}

@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ROOT / "config" / "molab.json"
 RESULT_DIR = ROOT / "results"
-ARTIFACT_DIR = ROOT / "artifacts"
+ARTIFACT_DIR = ROOT / "artifacts" / "images"
 SHIPPED = ("src", "experiments", "config")
 
 BOOTSTRAP = '''import base64

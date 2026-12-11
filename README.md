@@ -10,7 +10,8 @@ dispatch speeds up distributed QAOA.
 
 This repository rebuilds the measurable part of that study with the pieces that
 can be installed from public wheels on a single 20-core host, and records what
-does and does not survive the change of scale.
+does and does not survive the change of scale. The full write-up is in
+[`REPORT.md`](REPORT.md).
 
 ## Layout
 
@@ -57,4 +58,5 @@ python tools/molab_run.py
 ```
 
 The sandbox token is read from `MOLAB_TOKEN` or `~/.molab/token`; it is never
-committed.
+committed. `config/molab.json` carries the sandbox URL and notebook id, which
+are placeholders here: pair your own molab notebook, then fill them in.

@@ -1,0 +1,232 @@
+{
+  "workload": "dqaoa",
+  "paper": "2509.14470",
+  "machine": {
+    "hostname": "3839c708-05d9-4c1a-9db9-8526df72ca62-nfclz",
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+    "python": "3.13.11",
+    "cpus": 20,
+    "versions": {
+      "numpy": "2.4.6",
+      "scipy": "1.18.1",
+      "qiskit": "2.1.2",
+      "qiskit_aer": "0.17.2"
+    }
+  },
+  "protocol": {
+    "shots": 1024,
+    "repeats": 3,
+    "warmups": 1,
+    "size_time_limit_s": 240.0,
+    "seed": 20250917
+  },
+  "notes": [
+    "Claim: dispatching decomposed sub-QUBOs concurrently cuts wall time roughly in proportion to the sub-problem count.",
+    "Protocol: identical work in both arms (same seeds, same optimiser budget); only the dispatch mode differs.",
+    "Set-up: each sub-solver runs in its own process on one simulator thread, mirroring QFw's separate backend workers."
+  ],
+  "elapsed_seconds": 33.07377576828003,
+  "records": [
+    {
+      "workload": "dqaoa",
+      "backend": "aer_statevector",
+      "size": 16,
+      "variant": "serial",
+      "seconds": [
+        7.117561700999886
+      ],
+      "mean_seconds": 7.117561700999886,
+      "std_seconds": 0.0,
+      "extra": {
+        "problem_size": 30,
+        "subqsize": 16,
+        "nsubq": 2,
+        "rounds": 3,
+        "final_cost": -40.26706321969169,
+        "classical_reference_cost": -56.02932685515088,
+        "fidelity": 0.7186783329343153,
+        "round_costs": [
+          -47.76620290134812,
+          -56.65374325572156,
+          -69.45730826660798
+        ]
+      }
+    },
+    {
+      "workload": "dqaoa",
+      "backend": "aer_statevector",
+      "size": 16,
+      "variant": "concurrent",
+      "seconds": [
+        4.527567137999995
+      ],
+      "mean_seconds": 4.527567137999995,
+      "std_seconds": 0.0,
+      "extra": {
+        "problem_size": 30,
+        "subqsize": 16,
+        "nsubq": 2,
+        "rounds": 3,
+        "final_cost": -40.26706321969169,
+        "classical_reference_cost": -56.02932685515088,
+        "fidelity": 0.7186783329343153,
+        "round_costs": [
+          -47.76620290134812,
+          -56.65374325572156,
+          -69.45730826660798
+        ]
+      }
+    },
+    {
+      "workload": "dqaoa",
+      "backend": "aer_statevector",
+      "size": 12,
+      "variant": "serial",
+      "seconds": [
+        3.337891794000143
+      ],
+      "mean_seconds": 3.337891794000143,
+      "std_seconds": 0.0,
+      "extra": {
+        "problem_size": 30,
+        "subqsize": 12,
+        "nsubq": 3,
+        "rounds": 3,
+        "final_cost": -53.283279122603965,
+        "classical_reference_cost": -56.02932685515088,
+        "fidelity": 0.9509891000538683,
+        "round_costs": [
+          -44.42290836644604,
+          -63.05220156472618,
+          -80.15978799022474
+        ]
+      }
+    },
+    {
+      "workload": "dqaoa",
+      "backend": "aer_statevector",
+      "size": 12,
+      "variant": "concurrent",
+      "seconds": [
+        2.2310566060000383
+      ],
+      "mean_seconds": 2.2310566060000383,
+      "std_seconds": 0.0,
+      "extra": {
+        "problem_size": 30,
+        "subqsize": 12,
+        "nsubq": 3,
+        "rounds": 3,
+        "final_cost": -53.283279122603965,
+        "classical_reference_cost": -56.02932685515088,
+        "fidelity": 0.9509891000538683,
+        "round_costs": [
+          -44.42290836644604,
+          -63.05220156472618,
+          -80.15978799022474
+        ]
+      }
+    },
+    {
+      "workload": "dqaoa",
+      "backend": "aer_statevector",
+      "size": 8,
+      "variant": "serial",
+      "seconds": [
+        2.916438676000098
+      ],
+      "mean_seconds": 2.916438676000098,
+      "std_seconds": 0.0,
+      "extra": {
+        "problem_size": 30,
+        "subqsize": 8,
+        "nsubq": 4,
+        "rounds": 3,
+        "final_cost": -55.901657536842784,
+        "classical_reference_cost": -56.02932685515088,
+        "fidelity": 0.997721384041644,
+        "round_costs": [
+          -30.21557896155753,
+          -76.62466535797185,
+          -96.65962297401691
+        ]
+      }
+    },
+    {
+      "workload": "dqaoa",
+      "backend": "aer_statevector",
+      "size": 8,
+      "variant": "concurrent",
+      "seconds": [
+        1.8940506149999692
+      ],
+      "mean_seconds": 1.8940506149999692,
+      "std_seconds": 0.0,
+      "extra": {
+        "problem_size": 30,
+        "subqsize": 8,
+        "nsubq": 4,
+        "rounds": 3,
+        "final_cost": -55.901657536842784,
+        "classical_reference_cost": -56.02932685515088,
+        "fidelity": 0.997721384041644,
+        "round_costs": [
+          -30.21557896155753,
+          -76.62466535797185,
+          -96.65962297401691
+        ]
+      }
+    },
+    {
+      "workload": "dqaoa",
+      "backend": "aer_statevector",
+      "size": 12,
+      "variant": "serial",
+      "seconds": [
+        4.894736839000188
+      ],
+      "mean_seconds": 4.894736839000188,
+      "std_seconds": 0.0,
+      "extra": {
+        "problem_size": 30,
+        "subqsize": 12,
+        "nsubq": 4,
+        "rounds": 3,
+        "final_cost": -38.51594961899522,
+        "classical_reference_cost": -56.02932685515088,
+        "fidelity": 0.6874248144827458,
+        "round_costs": [
+          -64.19071582352899,
+          -97.51463219716885,
+          -129.20938022151785
+        ]
+      }
+    },
+    {
+      "workload": "dqaoa",
+      "backend": "aer_statevector",
+      "size": 12,
+      "variant": "concurrent",
+      "seconds": [
+        2.498968763999983
+      ],
+      "mean_seconds": 2.498968763999983,
+      "std_seconds": 0.0,
+      "extra": {
+        "problem_size": 30,
+        "subqsize": 12,
+        "nsubq": 4,
+        "rounds": 3,
+        "final_cost": -38.51594961899522,
+        "classical_reference_cost": -56.02932685515088,
+        "fidelity": 0.6874248144827458,
+        "round_costs": [
+          -64.19071582352899,
+          -97.51463219716885,
+          -129.20938022151785
+        ]
+      }
+    }
+  ],
+  "skipped": []
+}

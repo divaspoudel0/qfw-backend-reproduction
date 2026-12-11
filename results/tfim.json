@@ -1,0 +1,283 @@
+{
+  "workload": "tfim",
+  "paper": "2509.14470",
+  "machine": {
+    "hostname": "3839c708-05d9-4c1a-9db9-8526df72ca62-nfclz",
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+    "python": "3.13.11",
+    "cpus": 20,
+    "versions": {
+      "numpy": "2.4.6",
+      "scipy": "1.18.1",
+      "qiskit": "2.1.2",
+      "qiskit_aer": "0.17.2"
+    }
+  },
+  "protocol": {
+    "shots": 1024,
+    "repeats": 3,
+    "warmups": 1,
+    "size_time_limit_s": 240.0,
+    "seed": 20250917
+  },
+  "notes": [
+    "Claim: Aer matrix-product-state beats state-vector on large Ising (TFIM) circuits and degrades more slowly.",
+    "Circuit: six Trotter steps of nearest-neighbour ZZ coupling plus transverse RX field, dt=0.1."
+  ],
+  "elapsed_seconds": 47.646636724472046,
+  "records": [
+    {
+      "workload": "tfim",
+      "backend": "aer_statevector",
+      "size": 4,
+      "variant": "scaling",
+      "seconds": [
+        0.0014165100001264364,
+        0.0011822769999980665,
+        0.001154353000174524
+      ],
+      "mean_seconds": 0.0012510466667663422,
+      "std_seconds": 0.00011755430931137467,
+      "extra": {
+        "depth": 20,
+        "gates": 47,
+        "label": "Qiskit Aer statevector"
+      }
+    },
+    {
+      "workload": "tfim",
+      "backend": "aer_mps",
+      "size": 4,
+      "variant": "scaling",
+      "seconds": [
+        0.00889424299998609,
+        0.008615985999995246,
+        0.008890341000096669
+      ],
+      "mean_seconds": 0.008800190000026001,
+      "std_seconds": 0.00013026163830609603,
+      "extra": {
+        "depth": 20,
+        "gates": 47,
+        "label": "Qiskit Aer matrix_product_state"
+      }
+    },
+    {
+      "workload": "tfim",
+      "backend": "aer_statevector",
+      "size": 8,
+      "variant": "scaling",
+      "seconds": [
+        0.002334861000008459,
+        0.0021599540000352135,
+        0.002145644999927754
+      ],
+      "mean_seconds": 0.002213486666657142,
+      "std_seconds": 8.602318861166166e-05,
+      "extra": {
+        "depth": 24,
+        "gates": 99,
+        "label": "Qiskit Aer statevector"
+      }
+    },
+    {
+      "workload": "tfim",
+      "backend": "aer_mps",
+      "size": 8,
+      "variant": "scaling",
+      "seconds": [
+        0.020981185999971785,
+        0.02145187199994325,
+        0.023085829999899943
+      ],
+      "mean_seconds": 0.02183962933327166,
+      "std_seconds": 0.000901904800508667,
+      "extra": {
+        "depth": 24,
+        "gates": 99,
+        "label": "Qiskit Aer matrix_product_state"
+      }
+    },
+    {
+      "workload": "tfim",
+      "backend": "aer_statevector",
+      "size": 12,
+      "variant": "scaling",
+      "seconds": [
+        0.0083546060000117,
+        0.0047270110001136345,
+        0.004723288999912256
+      ],
+      "mean_seconds": 0.005934968666679197,
+      "std_seconds": 0.001710942641151108,
+      "extra": {
+        "depth": 28,
+        "gates": 151,
+        "label": "Qiskit Aer statevector"
+      }
+    },
+    {
+      "workload": "tfim",
+      "backend": "aer_mps",
+      "size": 12,
+      "variant": "scaling",
+      "seconds": [
+        0.0389011780000601,
+        0.038745476000030976,
+        0.03831833899994308
+      ],
+      "mean_seconds": 0.03865499766667805,
+      "std_seconds": 0.0002463940903229267,
+      "extra": {
+        "depth": 28,
+        "gates": 151,
+        "label": "Qiskit Aer matrix_product_state"
+      }
+    },
+    {
+      "workload": "tfim",
+      "backend": "aer_statevector",
+      "size": 16,
+      "variant": "scaling",
+      "seconds": [
+        0.01907105100008266,
+        0.018442634999928487,
+        0.01805922800008375
+      ],
+      "mean_seconds": 0.0185243046666983,
+      "std_seconds": 0.0004170922333524637,
+      "extra": {
+        "depth": 32,
+        "gates": 203,
+        "label": "Qiskit Aer statevector"
+      }
+    },
+    {
+      "workload": "tfim",
+      "backend": "aer_mps",
+      "size": 16,
+      "variant": "scaling",
+      "seconds": [
+        0.05309340600001633,
+        0.054184887000019444,
+        0.0524869559999388
+      ],
+      "mean_seconds": 0.05325508299999152,
+      "std_seconds": 0.0007025415809755548,
+      "extra": {
+        "depth": 32,
+        "gates": 203,
+        "label": "Qiskit Aer matrix_product_state"
+      }
+    },
+    {
+      "workload": "tfim",
+      "backend": "aer_statevector",
+      "size": 20,
+      "variant": "scaling",
+      "seconds": [
+        0.060972012999854996,
+        0.05709769600002801,
+        0.060364480000089316
+      ],
+      "mean_seconds": 0.059478062999990776,
+      "std_seconds": 0.0017013493424014702,
+      "extra": {
+        "depth": 36,
+        "gates": 255,
+        "label": "Qiskit Aer statevector"
+      }
+    },
+    {
+      "workload": "tfim",
+      "backend": "aer_mps",
+      "size": 20,
+      "variant": "scaling",
+      "seconds": [
+        0.06576123700006065,
+        0.06672920400001203,
+        0.06694043599986799
+      ],
+      "mean_seconds": 0.06647695899998023,
+      "std_seconds": 0.0005133862907645302,
+      "extra": {
+        "depth": 36,
+        "gates": 255,
+        "label": "Qiskit Aer matrix_product_state"
+      }
+    },
+    {
+      "workload": "tfim",
+      "backend": "aer_statevector",
+      "size": 24,
+      "variant": "scaling",
+      "seconds": [
+        0.583096937000164,
+        0.5953036829998837,
+        0.5975436969999919
+      ],
+      "mean_seconds": 0.5919814390000132,
+      "std_seconds": 0.006348501005180339,
+      "extra": {
+        "depth": 40,
+        "gates": 307,
+        "label": "Qiskit Aer statevector"
+      }
+    },
+    {
+      "workload": "tfim",
+      "backend": "aer_mps",
+      "size": 24,
+      "variant": "scaling",
+      "seconds": [
+        0.0783486200000425,
+        0.0778799039999285,
+        0.07871760099988023
+      ],
+      "mean_seconds": 0.07831537499995041,
+      "std_seconds": 0.00034279536019358553,
+      "extra": {
+        "depth": 40,
+        "gates": 307,
+        "label": "Qiskit Aer matrix_product_state"
+      }
+    },
+    {
+      "workload": "tfim",
+      "backend": "aer_statevector",
+      "size": 28,
+      "variant": "scaling",
+      "seconds": [
+        10.67742380499999,
+        10.684156893999898,
+        10.759884787999908
+      ],
+      "mean_seconds": 10.707155162333265,
+      "std_seconds": 0.037386661516984984,
+      "extra": {
+        "depth": 44,
+        "gates": 359,
+        "label": "Qiskit Aer statevector"
+      }
+    },
+    {
+      "workload": "tfim",
+      "backend": "aer_mps",
+      "size": 28,
+      "variant": "scaling",
+      "seconds": [
+        0.09433521799996925,
+        0.09533516099986628,
+        0.09521588799998426
+      ],
+      "mean_seconds": 0.09496208899993992,
+      "std_seconds": 0.00044593119804023265,
+      "extra": {
+        "depth": 44,
+        "gates": 359,
+        "label": "Qiskit Aer matrix_product_state"
+      }
+    }
+  ],
+  "skipped": []
+}

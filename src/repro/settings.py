@@ -1,11 +1,12 @@
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 TITLE = "Reproduction of arXiv:2509.14470 (QFw hybrid quantum-HPC scaling)"
 PAPER_ARXIV = "2509.14470"
 
-DATA_ROOT = Path("/tmp/repro")
+DATA_ROOT = Path(os.environ.get("REPRO_DATA_ROOT", "/tmp/repro"))
 RESULT_DIR = DATA_ROOT / "results"
 ARTIFACT_DIR = DATA_ROOT / "artifacts"
 
