@@ -47,6 +47,16 @@ runs the two engine families inside one simulator: dense state vector versus
 matrix product state. Ordering claims that depend on a specific third-party
 engine are reported as untested rather than imputed.
 
+## Rebuilding the figures
+
+`experiments/` holds exactly one entry per branch, so the figure builder is a
+module call rather than a second entry point. In the sandbox, with the result
+JSONs present:
+
+```
+REPRO_DATA_ROOT=results python -c "from repro.plots import build_all; build_all()"
+```
+
 ## Running
 
 Compute never runs on the workstation. The run command ships the source tree to
