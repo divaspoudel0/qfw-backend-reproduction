@@ -12,11 +12,11 @@
 
 On transverse-field Ising circuits the two engine families are level through 20 qubits and then separate by two orders of magnitude: at 28 qubits Qiskit Aer's matrix-product-state engine finishes in **0.095 s** against **10.71 s** for the dense state-vector engine, a **113× gap** (paper: Aer MPS "sustains low runtimes up to 33 qubits, outperforming NWQ-Sim at large sizes"). Holding one TFIM-24 circuit fixed and changing only the thread count shows the mechanism the paper describes: the state-vector engine scales 9.79 s → 0.87 s from 1 to 16 threads (**11.3×**), while MPS is flat and slightly worse (0.054 s → 0.079 s, **0.7×**). The paper's strong-scaling observation — state vector gains from resources, tensor networks do not — is confirmed at intra-node scale with threads standing in for MPI ranks.
 
-![Runtime scaling per workload](images/runtime_by_workload.png)
+![Runtime scaling per workload](artifacts/images/runtime_by_workload.png)
 
 The same picture as a ratio, with the crossover marked:
 
-![MPS time over state-vector time](images/mps_vs_statevector.png)
+![MPS time over state-vector time](artifacts/images/mps_vs_statevector.png)
 
 ---
 
@@ -72,7 +72,7 @@ Same ordering the paper reports, reached 5 qubits early because we stop at 28 ra
 | 16 | 0.869 s | 0.079 s |
 | speedup | **11.3×** | **0.7×** |
 
-![TFIM thread scaling](images/tfim_thread_scaling.png)
+![TFIM thread scaling](artifacts/images/tfim_thread_scaling.png)
 
 Runtime for the workload: 81.0 s.
 
@@ -93,7 +93,7 @@ Runtime for the workload: 81.0 s.
 | 16 | -21.253 | -18.728 | **0.881** |
 | 20 | -29.280 | -27.436 | **0.937** |
 
-![QAOA fidelity](images/qaoa_fidelity.png)
+![QAOA fidelity](artifacts/images/qaoa_fidelity.png)
 
 The 95% floor breaks between 12 and 16 variables, earlier than the paper's range implies. Runtime: 4.5 s total.
 
@@ -112,7 +112,7 @@ The 95% floor breaks between 12 and 16 variables, earlier than the paper's range
 | 8 × 4 | 2.916 s | 1.894 s | 1.54× | 0.998 |
 | 12 × 4 | 4.895 s | 2.499 s | 1.96× | 0.687 |
 
-![DQAOA dispatch](images/dqaoa_dispatch.png)
+![DQAOA dispatch](artifacts/images/dqaoa_dispatch.png)
 
 Both arms return bit-identical solutions, so the timing difference is dispatch alone. Speedup is real but sub-linear: 1.5-2.0× rather than 3-4×. Part of that is process start-up and per-task serialisation, which the paper does not face because its workers are already running QPM services; part is that a 20-core sandbox cannot give four sub-solvers four full cores once the parent process is busy. Runtime: 33.1 s. Cost attainment reference is a 400-restart local search, not an exact optimum (30 variables is out of brute-force reach).
 
