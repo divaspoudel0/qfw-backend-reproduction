@@ -1,0 +1,13 @@
+{
+  "url": "https://sb-5675cd63b541bcd5.sb.molab.run/",
+  "notebook": "nb-a2a444mr2jx47r5s",
+  "remote_root": "/tmp/repro",
+  "python": "3.13",
+  "packages": [
+    "qiskit==2.1.2",
+    "qiskit-aer==0.17.2",
+    "numpy",
+    "scipy",
+    "matplotlib"
+  ]
+}

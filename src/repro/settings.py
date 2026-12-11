@@ -1,0 +1,38 @@
+from __future__ import annotations
+
+from pathlib import Path
+
+TITLE = "Reproduction of arXiv:2509.14470 (QFw hybrid quantum-HPC scaling)"
+PAPER_ARXIV = "2509.14470"
+
+DATA_ROOT = Path("/tmp/repro")
+RESULT_DIR = DATA_ROOT / "results"
+ARTIFACT_DIR = DATA_ROOT / "artifacts"
+
+SHOTS = 1024
+REPEATS = 3
+WARMUPS = 1
+
+SIZE_TIME_LIMIT_S = 240.0
+TOTAL_TIME_LIMIT_S = 1800.0
+
+GHZ_SIZES = (4, 8, 12, 16, 20, 24, 28)
+HAM_SIZES = (4, 8, 12, 16, 20, 24, 28)
+TFIM_SIZES = (4, 8, 12, 16, 20, 24, 28)
+HHL_SIZES = (5, 7, 9, 11, 13, 15, 17)
+
+QAOA_SIZES = (4, 8, 10, 12, 16, 20)
+QAOA_DEPTH = 2
+QAOA_OPTIMIZER_ITERATIONS = 60
+QAOA_EVAL_SHOTS = 2048
+QAOA_FINAL_SHOTS = 8192
+
+DQAOA_PROBLEM_SIZE = 30
+DQAOA_CONFIGS = ((16, 2), (12, 3), (8, 4), (12, 4))
+DQAOA_ROUNDS = 3
+DQAOA_SUBQUBO_VARIABLES = 12
+
+STRONG_SCALING_QUBITS = 26
+STRONG_SCALING_THREADS = (1, 2, 4, 8, 16)
+
+SEED = 20250917
