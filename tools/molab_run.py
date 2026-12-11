@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -119,6 +120,37 @@ def token_file() -> Path:
     return Path(os.environ.get("MOLAB_TOKEN_FILE", Path.home() / ".molab" / "token"))
 
 
+def acquire_slot(timeout: float = 7200.0, poll: float = 2.0) -> int:
+    path = Path(tempfile.gettempdir()) / "molab-repro-slot.lock"
+    started = time.time()
+    announced = False
+    while True:
+        try:
+            descriptor = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            os.write(descriptor, str(os.getpid()).encode("ascii"))
+            return descriptor
+        except FileExistsError:
+            if not announced:
+                print("[relay] waiting for the sandbox slot", flush=True)
+                announced = True
+            try:
+                age = time.time() - path.stat().st_mtime
+            except FileNotFoundError:
+                continue
+            if age > timeout:
+                path.unlink(missing_ok=True)
+                continue
+            if time.time() - started > timeout:
+                raise SystemExit("timed out waiting for the sandbox slot")
+            time.sleep(poll)
+
+
+def release_slot(descriptor: int) -> None:
+    path = Path(tempfile.gettempdir()) / "molab-repro-slot.lock"
+    os.close(descriptor)
+    path.unlink(missing_ok=True)
+
+
 def payload() -> str:
     buffer = io.BytesIO()
     with tarfile.open(fileobj=buffer, mode="w:gz") as archive:
@@ -159,29 +191,33 @@ def main() -> int:
         "--stream",
         "--file",
     ]
-    with tempfile.TemporaryDirectory() as workspace:
-        script = Path(workspace) / "bootstrap.py"
-        script.write_text(source, encoding="utf-8")
-        process = subprocess.Popen(
-            command + [str(script)],
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            bufsize=1,
-        )
-        assert process.stdout is not None
-        for line in process.stdout:
-            stripped = line.rstrip("\n")
-            if stripped.startswith("@@FILE "):
-                _, relative, encoded = stripped.split(" ", 2)
-                store(relative, encoded)
-                print("[relay] stored " + relative, flush=True)
-                continue
-            sys.stdout.write(line)
-            sys.stdout.flush()
-        status = process.wait()
+    descriptor = acquire_slot()
+    try:
+        with tempfile.TemporaryDirectory() as workspace:
+            script = Path(workspace) / "bootstrap.py"
+            script.write_text(source, encoding="utf-8")
+            process = subprocess.Popen(
+                command + [str(script)],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                bufsize=1,
+            )
+            assert process.stdout is not None
+            for line in process.stdout:
+                stripped = line.rstrip("\n")
+                if stripped.startswith("@@FILE "):
+                    _, relative, encoded = stripped.split(" ", 2)
+                    store(relative, encoded)
+                    print("[relay] stored " + relative, flush=True)
+                    continue
+                sys.stdout.write(line)
+                sys.stdout.flush()
+            status = process.wait()
+    finally:
+        release_slot(descriptor)
     print("[relay] finished with exit code " + str(status), flush=True)
     return status
 
