@@ -4,6 +4,7 @@ import base64
 import io
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tarfile
@@ -21,6 +22,7 @@ import fcntl
 import importlib.util
 import io
 import os
+import shutil
 import subprocess
 import sys
 import tarfile
@@ -45,6 +47,7 @@ def ensure_packages():
 
 def unpack():
     target = os.path.join(ROOT, "code")
+    shutil.rmtree(target, ignore_errors=True)
     os.makedirs(target, exist_ok=True)
     with tarfile.open(fileobj=io.BytesIO(base64.b64decode(PAYLOAD)), mode="r:gz") as archive:
         archive.extractall(target, filter="data")
